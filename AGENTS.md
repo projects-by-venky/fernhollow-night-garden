@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Fernhollow valley
+- Load the licensed Gladeye valley runtime only after client mount and keep its scene files in `src/assets/valley/`; this preserves SSR safety and makes the source assets explicit.
