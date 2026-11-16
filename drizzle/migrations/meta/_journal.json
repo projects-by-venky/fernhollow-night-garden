@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794837885895,
+      "tag": "0000_cms_phase_one_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794837927400,
+      "tag": "0001_cms_phase_one_draft_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794838060403,
+      "tag": "0002_cms_public_safe_report_tracking",
+      "breakpoints": true
+    }
+  ]
 }

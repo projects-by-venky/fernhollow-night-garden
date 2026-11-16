@@ -31,3 +31,6 @@ use the editor.
 
 ## Fernhollow valley
 - Load the licensed Gladeye valley runtime only after client mount and keep its scene files in `src/assets/valley/`; this preserves SSR safety and makes the source assets explicit.
+
+## Separate civic application
+- Keep CMS pages under `/cms` with their own shared layout and scoped styles; this keeps the civic experience independent of Fernhollow's existing root page.

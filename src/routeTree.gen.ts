@@ -10,33 +10,69 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CmsRouteImport } from './routes/cms'
+import { Route as CmsIndexRouteImport } from './routes/cms.index'
+import { Route as CmsAuthRouteImport } from './routes/cms.auth'
+import { Route as CmsNewReportRouteImport } from './routes/cms.new-report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CmsRoute = CmsRouteImport.update({
+  id: '/cms',
+  path: '/cms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CmsIndexRoute = CmsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CmsRoute,
+} as any)
+const CmsAuthRoute = CmsAuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => CmsRoute,
+} as any)
+const CmsNewReportRoute = CmsNewReportRouteImport.update({
+  id: '/new-report',
+  path: '/new-report',
+  getParentRoute: () => CmsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cms': typeof CmsRouteWithChildren
+  '/cms/auth': typeof CmsAuthRoute
+  '/cms/new-report': typeof CmsNewReportRoute
+  '/cms/': typeof CmsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cms/auth': typeof CmsAuthRoute
+  '/cms/new-report': typeof CmsNewReportRoute
+  '/cms': typeof CmsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cms': typeof CmsRouteWithChildren
+  '/cms/auth': typeof CmsAuthRoute
+  '/cms/new-report': typeof CmsNewReportRoute
+  '/cms/': typeof CmsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/cms' | '/cms/auth' | '/cms/new-report' | '/cms/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cms/auth' | '/cms/new-report' | '/cms'
+  id: '__root__' | '/' | '/cms' | '/cms/auth' | '/cms/new-report' | '/cms/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CmsRoute: typeof CmsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +84,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cms': {
+      id: '/cms'
+      path: '/cms'
+      fullPath: '/cms'
+      preLoaderRoute: typeof CmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cms/': {
+      id: '/cms/'
+      path: '/'
+      fullPath: '/cms/'
+      preLoaderRoute: typeof CmsIndexRouteImport
+      parentRoute: typeof CmsRoute
+    }
+    '/cms/auth': {
+      id: '/cms/auth'
+      path: '/auth'
+      fullPath: '/cms/auth'
+      preLoaderRoute: typeof CmsAuthRouteImport
+      parentRoute: typeof CmsRoute
+    }
+    '/cms/new-report': {
+      id: '/cms/new-report'
+      path: '/new-report'
+      fullPath: '/cms/new-report'
+      preLoaderRoute: typeof CmsNewReportRouteImport
+      parentRoute: typeof CmsRoute
+    }
   }
 }
 
+interface CmsRouteChildren {
+  CmsAuthRoute: typeof CmsAuthRoute
+  CmsNewReportRoute: typeof CmsNewReportRoute
+  CmsIndexRoute: typeof CmsIndexRoute
+}
+
+const CmsRouteChildren: CmsRouteChildren = {
+  CmsAuthRoute: CmsAuthRoute,
+  CmsNewReportRoute: CmsNewReportRoute,
+  CmsIndexRoute: CmsIndexRoute,
+}
+
+const CmsRouteWithChildren = CmsRoute._addFileChildren(CmsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CmsRoute: CmsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
