@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CmsRouteImport } from './routes/cms'
 import { Route as CmsIndexRouteImport } from './routes/cms.index'
 import { Route as CmsAuthRouteImport } from './routes/cms.auth'
+import { Route as CmsDashboardRouteImport } from './routes/cms.dashboard'
 import { Route as CmsNewReportRouteImport } from './routes/cms.new-report'
+import { Route as CmsTrackRouteImport } from './routes/cms.track'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +37,19 @@ const CmsAuthRoute = CmsAuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => CmsRoute,
 } as any)
+const CmsDashboardRoute = CmsDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => CmsRoute,
+} as any)
 const CmsNewReportRoute = CmsNewReportRouteImport.update({
   id: '/new-report',
   path: '/new-report',
+  getParentRoute: () => CmsRoute,
+} as any)
+const CmsTrackRoute = CmsTrackRouteImport.update({
+  id: '/track',
+  path: '/track',
   getParentRoute: () => CmsRoute,
 } as any)
 
@@ -45,13 +57,17 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cms': typeof CmsRouteWithChildren
   '/cms/auth': typeof CmsAuthRoute
+  '/cms/dashboard': typeof CmsDashboardRoute
   '/cms/new-report': typeof CmsNewReportRoute
+  '/cms/track': typeof CmsTrackRoute
   '/cms/': typeof CmsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cms/auth': typeof CmsAuthRoute
+  '/cms/dashboard': typeof CmsDashboardRoute
   '/cms/new-report': typeof CmsNewReportRoute
+  '/cms/track': typeof CmsTrackRoute
   '/cms': typeof CmsIndexRoute
 }
 export interface FileRoutesById {
@@ -59,15 +75,38 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cms': typeof CmsRouteWithChildren
   '/cms/auth': typeof CmsAuthRoute
+  '/cms/dashboard': typeof CmsDashboardRoute
   '/cms/new-report': typeof CmsNewReportRoute
+  '/cms/track': typeof CmsTrackRoute
   '/cms/': typeof CmsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cms' | '/cms/auth' | '/cms/new-report' | '/cms/'
+  fullPaths:
+    | '/'
+    | '/cms'
+    | '/cms/auth'
+    | '/cms/dashboard'
+    | '/cms/new-report'
+    | '/cms/track'
+    | '/cms/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cms/auth' | '/cms/new-report' | '/cms'
-  id: '__root__' | '/' | '/cms' | '/cms/auth' | '/cms/new-report' | '/cms/'
+  to:
+    | '/'
+    | '/cms/auth'
+    | '/cms/dashboard'
+    | '/cms/new-report'
+    | '/cms/track'
+    | '/cms'
+  id:
+    | '__root__'
+    | '/'
+    | '/cms'
+    | '/cms/auth'
+    | '/cms/dashboard'
+    | '/cms/new-report'
+    | '/cms/track'
+    | '/cms/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsAuthRouteImport
       parentRoute: typeof CmsRoute
     }
+    '/cms/dashboard': {
+      id: '/cms/dashboard'
+      path: '/dashboard'
+      fullPath: '/cms/dashboard'
+      preLoaderRoute: typeof CmsDashboardRouteImport
+      parentRoute: typeof CmsRoute
+    }
     '/cms/new-report': {
       id: '/cms/new-report'
       path: '/new-report'
@@ -112,18 +158,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsNewReportRouteImport
       parentRoute: typeof CmsRoute
     }
+    '/cms/track': {
+      id: '/cms/track'
+      path: '/track'
+      fullPath: '/cms/track'
+      preLoaderRoute: typeof CmsTrackRouteImport
+      parentRoute: typeof CmsRoute
+    }
   }
 }
 
 interface CmsRouteChildren {
   CmsAuthRoute: typeof CmsAuthRoute
+  CmsDashboardRoute: typeof CmsDashboardRoute
   CmsNewReportRoute: typeof CmsNewReportRoute
+  CmsTrackRoute: typeof CmsTrackRoute
   CmsIndexRoute: typeof CmsIndexRoute
 }
 
 const CmsRouteChildren: CmsRouteChildren = {
   CmsAuthRoute: CmsAuthRoute,
+  CmsDashboardRoute: CmsDashboardRoute,
   CmsNewReportRoute: CmsNewReportRoute,
+  CmsTrackRoute: CmsTrackRoute,
   CmsIndexRoute: CmsIndexRoute,
 }
 

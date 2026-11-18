@@ -62,6 +62,7 @@ function NewReportPage() {
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [locating, setLocating] = useState(false);
+  const [savingDraft, setSavingDraft] = useState(false);
   const [error, setError] = useState("");
   const [savedMessage, setSavedMessage] = useState("");
 
@@ -102,6 +103,7 @@ function NewReportPage() {
       setError("Enter a valid latitude and longitude together, or leave both empty."); return;
     }
     setBusy(true);
+    setSavingDraft(!submitReport);
     const uploadedPaths: string[] = [];
     let reportId: string | null = null;
     try {
@@ -148,6 +150,7 @@ function NewReportPage() {
       setError(caught instanceof Error ? caught.message : "We couldn’t save your report. Please try again.");
     } finally {
       setBusy(false);
+      setSavingDraft(false);
     }
   };
 
@@ -178,7 +181,7 @@ function NewReportPage() {
 
         {error && <p className="cms-form-message cms-form-error" role="alert">{error}</p>}
         {savedMessage && <p className="cms-form-message cms-form-success" role="status">{savedMessage}</p>}
-        <div className="cms-report-actions"><Button type="button" variant="outline" disabled={busy} onClick={(event) => { const formElement = event.currentTarget.form; if (formElement) void save({ ...({ preventDefault: () => undefined } as FormEvent<HTMLFormElement>), currentTarget: formElement } as FormEvent<HTMLFormElement>, false); }} className="cms-secondary-button">{busy ? "Saving…" : "Save as draft"}</Button><Button type="submit" disabled={busy} className="cms-primary-button">{busy ? <LoaderCircle className="cms-spin" /> : null}Submit report <ArrowRight size={16} /></Button></div>
+        <div className="cms-report-actions"><Button type="button" variant="outline" disabled={busy} onClick={() => { const formElement = document.querySelector<HTMLFormElement>(".cms-report-form"); if (formElement) void save({ preventDefault: () => formElement.requestSubmit(), currentTarget: formElement } as unknown as FormEvent<HTMLFormElement>, false); }} className="cms-secondary-button">{savingDraft ? <LoaderCircle className="cms-spin" /> : null}{savingDraft ? "Saving draft…" : "Save as draft"}</Button><Button type="submit" disabled={busy} className="cms-primary-button">{busy && !savingDraft ? <LoaderCircle className="cms-spin" /> : null}Submit report <ArrowRight size={16} /></Button></div>
         <p className="cms-report-footnote"><LockKeyhole size={13} />Your name and evidence stay private to your account. <Link to="/cms/track">Already have a report code? Track it <ArrowUpRight size={13} /></Link></p>
       </form>
     </div>
