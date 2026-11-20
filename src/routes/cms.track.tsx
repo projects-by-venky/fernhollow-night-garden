@@ -8,10 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { cmsTrackingCodeSchema } from "@/lib/cms-report-validation";
 
 type TrackingRecord = Tables<"report_tracking">;
-const codeSchema = z.string().trim().regex(/^CMS-[A-F0-9]{24}$/i, "Enter the complete report code, for example CMS- followed by 24 letters or numbers.");
-
 export const Route = createFileRoute("/cms/track")({
   validateSearch: (search: Record<string, unknown>) => ({ code: typeof search.code === "string" ? search.code : undefined }),
   head: () => ({
@@ -40,7 +39,7 @@ function TrackReportPage() {
     setRecord(null);
     setError("");
     setSearched(false);
-    const parsed = codeSchema.safeParse(code);
+    const parsed = cmsTrackingCodeSchema.safeParse(code);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Enter a valid report code."); return; }
     setBusy(true);
     const { data, error: queryError } = await supabase.from("report_tracking").select("report_code,status,created_at,updated_at").eq("report_code", parsed.data.toUpperCase()).maybeSingle();

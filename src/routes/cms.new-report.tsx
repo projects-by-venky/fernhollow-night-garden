@@ -1,7 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, FileImage, FileText, LoaderCircle, MapPin, ShieldCheck, Trash2 } from "lucide-react";
-import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useCmsAuth } from "@/lib/cms-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { cmsCategories, cmsReportSchema, isAllowedCmsEvidence } from "@/lib/cms-report-validation";
 
 export const Route = createFileRoute("/cms/new-report")({
   head: () => ({
@@ -22,24 +22,6 @@ export const Route = createFileRoute("/cms/new-report")({
     ],
   }),
   component: NewReportPage,
-});
-
-const categories = [
-  "Roads and potholes", "Water supply", "Drainage and sewage", "Garbage and sanitation",
-  "Electricity and streetlights", "Public transport", "Traffic and road safety", "Public infrastructure",
-  "Government services", "Environmental pollution", "Public health and sanitation", "Waterlogging and flooding",
-  "Public safety", "Other civic issues",
-];
-const allowedTypes = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "application/pdf"];
-const maxFileSize = 50 * 1024 * 1024;
-const reportSchema = z.object({
-  title: z.string().trim().min(5, "Use at least 5 characters for the title.").max(160),
-  category: z.enum(categories as [string, ...string[]]),
-  description: z.string().trim().min(20, "Add at least 20 characters of detail.").max(5000),
-  state: z.string().trim().min(2, "Enter the state or union territory.").max(100),
-  district: z.string().trim().max(100),
-  city: z.string().trim().max(100),
-  locality: z.string().trim().max(160),
 });
 
 type ReportForm = {
@@ -72,7 +54,7 @@ function NewReportPage() {
     const incoming = Array.from(event.target.files ?? []);
     const next = [...files, ...incoming];
     if (next.length > 8) { setError("Add up to 8 files per report."); event.target.value = ""; return; }
-    const invalidFile = incoming.find((file) => !allowedTypes.includes(file.type) || file.size > maxFileSize);
+    const invalidFile = incoming.find((file) => !isAllowedCmsEvidence(file));
     if (invalidFile) { setError("Use JPG, PNG, WebP, MP4, MOV, or PDF files up to 50 MB each."); event.target.value = ""; return; }
     setFiles(next);
     event.target.value = "";
@@ -89,12 +71,11 @@ function NewReportPage() {
     );
   };
 
-  const save = async (event: FormEvent<HTMLFormElement>, submitReport: boolean) => {
-    event.preventDefault();
+  const save = async (submitReport: boolean) => {
     if (!user) return;
     setError("");
     setSavedMessage("");
-    const parsed = reportSchema.safeParse({ ...form, district: form.district, city: form.city, locality: form.locality });
+    const parsed = cmsReportSchema.safeParse({ ...form, district: form.district, city: form.city, locality: form.locality });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Please check the report details."); return; }
     if (!form.category) { setError("Choose a category for this report."); return; }
     const latitude = form.latitude.trim() ? Number(form.latitude) : null;
@@ -160,10 +141,10 @@ function NewReportPage() {
   return (
     <div className="cms-content-page cms-report-page">
       <div className="cms-page-heading"><div><p className="cms-eyebrow">CITIZEN REPORTING</p><h1>Report an issue.</h1><p>Share the details you know. Your report starts private and stays linked to your account.</p></div><div className="cms-page-heading-mark"><FilePlus2 size={24} /></div></div>
-      <form onSubmit={(event) => void save(event, true)} className="cms-report-form">
+      <form onSubmit={(event) => { event.preventDefault(); void save(true); }} className="cms-report-form">
         <section className="cms-form-section"><div className="cms-form-section-heading"><span>01</span><div><h2>Issue details</h2><p>Describe the public issue clearly. Avoid sharing anyone’s private contact information.</p></div></div>
           <div className="cms-field"><Label htmlFor="report-title">Report title <span>Required</span></Label><Input id="report-title" value={form.title} required minLength={5} maxLength={160} onChange={(event) => update("title", event.target.value)} placeholder="e.g. Deep pothole on the main road" /></div>
-          <div className="cms-field"><Label htmlFor="report-category">Category <span>Required</span></Label><select id="report-category" required value={form.category} onChange={(event) => update("category", event.target.value)}><option value="">Choose an issue category</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}</select></div>
+          <div className="cms-field"><Label htmlFor="report-category">Category <span>Required</span></Label><select id="report-category" required value={form.category} onChange={(event) => update("category", event.target.value)}><option value="">Choose an issue category</option>{cmsCategories.map((category) => <option key={category} value={category}>{category}</option>)}</select></div>
           <div className="cms-field"><div className="cms-field-label"><Label htmlFor="report-description">What happened? <span>Required</span></Label><span>{form.description.length}/5000</span></div><Textarea id="report-description" rows={5} required minLength={20} maxLength={5000} value={form.description} onChange={(event) => update("description", event.target.value)} placeholder="Share what you observed, when you noticed it, and how it affects the area." /></div>
         </section>
 
@@ -181,7 +162,7 @@ function NewReportPage() {
 
         {error && <p className="cms-form-message cms-form-error" role="alert">{error}</p>}
         {savedMessage && <p className="cms-form-message cms-form-success" role="status">{savedMessage}</p>}
-        <div className="cms-report-actions"><Button type="button" variant="outline" disabled={busy} onClick={() => { const formElement = document.querySelector<HTMLFormElement>(".cms-report-form"); if (formElement) void save({ preventDefault: () => formElement.requestSubmit(), currentTarget: formElement } as unknown as FormEvent<HTMLFormElement>, false); }} className="cms-secondary-button">{savingDraft ? <LoaderCircle className="cms-spin" /> : null}{savingDraft ? "Saving draft…" : "Save as draft"}</Button><Button type="submit" disabled={busy} className="cms-primary-button">{busy && !savingDraft ? <LoaderCircle className="cms-spin" /> : null}Submit report <ArrowRight size={16} /></Button></div>
+        <div className="cms-report-actions"><Button type="button" variant="outline" disabled={busy} onClick={() => void save(false)} className="cms-secondary-button">{savingDraft ? <LoaderCircle className="cms-spin" /> : null}{savingDraft ? "Saving draft…" : "Save as draft"}</Button><Button type="submit" disabled={busy} className="cms-primary-button">{busy && !savingDraft ? <LoaderCircle className="cms-spin" /> : null}Submit report <ArrowRight size={16} /></Button></div>
         <p className="cms-report-footnote"><LockKeyhole size={13} />Your name and evidence stay private to your account. <Link to="/cms/track">Already have a report code? Track it <ArrowUpRight size={13} /></Link></p>
       </form>
     </div>
