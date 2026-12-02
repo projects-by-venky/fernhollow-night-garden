@@ -16,6 +16,7 @@ import { Route as CmsAuthRouteImport } from './routes/cms.auth'
 import { Route as CmsDashboardRouteImport } from './routes/cms.dashboard'
 import { Route as CmsNewReportRouteImport } from './routes/cms.new-report'
 import { Route as CmsTrackRouteImport } from './routes/cms.track'
+import { Route as CmsAuthCallbackRouteImport } from './routes/cms.auth.callback'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,33 +53,41 @@ const CmsTrackRoute = CmsTrackRouteImport.update({
   path: '/track',
   getParentRoute: () => CmsRoute,
 } as any)
+const CmsAuthCallbackRoute = CmsAuthCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
+  getParentRoute: () => CmsAuthRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cms': typeof CmsRouteWithChildren
-  '/cms/auth': typeof CmsAuthRoute
+  '/cms/auth': typeof CmsAuthRouteWithChildren
   '/cms/dashboard': typeof CmsDashboardRoute
   '/cms/new-report': typeof CmsNewReportRoute
   '/cms/track': typeof CmsTrackRoute
   '/cms/': typeof CmsIndexRoute
+  '/cms/auth/callback': typeof CmsAuthCallbackRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/cms/auth': typeof CmsAuthRoute
+  '/cms/auth': typeof CmsAuthRouteWithChildren
   '/cms/dashboard': typeof CmsDashboardRoute
   '/cms/new-report': typeof CmsNewReportRoute
   '/cms/track': typeof CmsTrackRoute
   '/cms': typeof CmsIndexRoute
+  '/cms/auth/callback': typeof CmsAuthCallbackRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cms': typeof CmsRouteWithChildren
-  '/cms/auth': typeof CmsAuthRoute
+  '/cms/auth': typeof CmsAuthRouteWithChildren
   '/cms/dashboard': typeof CmsDashboardRoute
   '/cms/new-report': typeof CmsNewReportRoute
   '/cms/track': typeof CmsTrackRoute
   '/cms/': typeof CmsIndexRoute
+  '/cms/auth/callback': typeof CmsAuthCallbackRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/cms/new-report'
     | '/cms/track'
     | '/cms/'
+    | '/cms/auth/callback'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/cms/new-report'
     | '/cms/track'
     | '/cms'
+    | '/cms/auth/callback'
   id:
     | '__root__'
     | '/'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/cms/new-report'
     | '/cms/track'
     | '/cms/'
+    | '/cms/auth/callback'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,11 +177,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsTrackRouteImport
       parentRoute: typeof CmsRoute
     }
+    '/cms/auth/callback': {
+      id: '/cms/auth/callback'
+      path: '/callback'
+      fullPath: '/cms/auth/callback'
+      preLoaderRoute: typeof CmsAuthCallbackRouteImport
+      parentRoute: typeof CmsAuthRoute
+    }
   }
 }
 
+interface CmsAuthRouteChildren {
+  CmsAuthCallbackRoute: typeof CmsAuthCallbackRoute
+}
+
+const CmsAuthRouteChildren: CmsAuthRouteChildren = {
+  CmsAuthCallbackRoute: CmsAuthCallbackRoute,
+}
+
+const CmsAuthRouteWithChildren =
+  CmsAuthRoute._addFileChildren(CmsAuthRouteChildren)
+
 interface CmsRouteChildren {
-  CmsAuthRoute: typeof CmsAuthRoute
+  CmsAuthRoute: typeof CmsAuthRouteWithChildren
   CmsDashboardRoute: typeof CmsDashboardRoute
   CmsNewReportRoute: typeof CmsNewReportRoute
   CmsTrackRoute: typeof CmsTrackRoute
@@ -177,7 +207,7 @@ interface CmsRouteChildren {
 }
 
 const CmsRouteChildren: CmsRouteChildren = {
-  CmsAuthRoute: CmsAuthRoute,
+  CmsAuthRoute: CmsAuthRouteWithChildren,
   CmsDashboardRoute: CmsDashboardRoute,
   CmsNewReportRoute: CmsNewReportRoute,
   CmsTrackRoute: CmsTrackRoute,

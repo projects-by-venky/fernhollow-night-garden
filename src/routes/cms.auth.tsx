@@ -72,7 +72,7 @@ function CmsAuthPage() {
     setError("");
     setBusy(true);
     try {
-      const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
+      const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/cms/auth/callback` });
       if (result.error) throw result.error;
       if (!result.redirected) await navigate({ to: "/cms/dashboard" });
     } catch (caught) {

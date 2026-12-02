@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CheckCircle2, FilePlus2, LockKeyhole, Search, ShieldCheck } from "lucide-react";
 
-import civicStreet from "@/assets/cms-civic-street.jpg";
+import civicStreet from "@/assets/cms-civic-street.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -45,7 +45,7 @@ function CmsHome() {
           <div className="cms-privacy-note"><LockKeyhole size={15} aria-hidden="true" /><span>Your name and contact details are never shown publicly.</span></div>
         </div>
         <figure className="cms-home-photo">
-          <img src={civicStreet} alt="A civic worker inspecting a neighborhood street in daylight" width={1536} height={1024} />
+          <img src={civicStreet.url} alt="A civic worker inspecting a neighborhood street in daylight" width={1536} height={1024} />
           <figcaption><span className="cms-photo-pin" />A safer street starts with being seen.</figcaption>
           <span className="cms-photo-index">01 <i /> COMMUNITY FIRST</span>
         </figure>
