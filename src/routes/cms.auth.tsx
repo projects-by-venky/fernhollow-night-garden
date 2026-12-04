@@ -35,7 +35,7 @@ function CmsAuthPage() {
   const [error, setError] = useState("");
 
   if (!loading && user) {
-    return <div className="cms-state-panel"><CheckCircle2 size={28} /><h1>You’re signed in.</h1><p>Your reports and private evidence are ready.</p><Button asChild className="cms-primary-button"><Link to="/cms/dashboard">Open my dashboard <ArrowRight size={16} /></Link></Button></div>;
+    return <div className="cms-state-panel"><CheckCircle2 size={28} /><h1>You’re signed in.</h1><p>Your reports and private evidence are ready.</p><Button asChild className="cms-primary-button"><Link to="/cms/dashboard" search={{ submitted: undefined }}>Open my dashboard <ArrowRight size={16} /></Link></Button></div>;
   }
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -55,11 +55,11 @@ function CmsAuthPage() {
         });
         if (signUpError) throw signUpError;
         if (!data.session) setMessage("Check your email to confirm your account. Your reports will be ready after confirmation.");
-        else await navigate({ to: "/cms/dashboard" });
+        else await navigate({ to: "/cms/dashboard", search: { submitted: undefined } });
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (signInError) throw signInError;
-        await navigate({ to: "/cms/dashboard" });
+        await navigate({ to: "/cms/dashboard", search: { submitted: undefined } });
       }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "We couldn’t complete that request. Please try again.");
@@ -74,7 +74,7 @@ function CmsAuthPage() {
     try {
       const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/cms/auth/callback` });
       if (result.error) throw result.error;
-      if (!result.redirected) await navigate({ to: "/cms/dashboard" });
+      if (!result.redirected) await navigate({ to: "/cms/dashboard", search: { submitted: undefined } });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "We couldn’t complete that sign-in. Please try again.");
       setBusy(false);

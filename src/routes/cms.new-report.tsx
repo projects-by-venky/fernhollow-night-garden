@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, FileImage, FileText, LoaderCircle, MapPin, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileImage, FilePlus2, FileText, LoaderCircle, LockKeyhole, MapPin, ShieldCheck, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +12,7 @@ import { cmsCategories, cmsEvidenceMimeTypes, cmsReportSchema, isAllowedCmsEvide
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/cms/new-report")({
-  validateSearch: (search: Record<string, unknown>) => ({ draft: typeof search.draft === "string" ? search.draft : undefined }),
+  validateSearch: (search: Record<string, unknown>) => ({ draft: typeof search["draft"] === "string" ? search["draft"] : undefined }),
   head: () => ({
     meta: [
       { title: "Report a civic issue — CMS" },
@@ -203,7 +203,7 @@ function NewReportPage() {
   if (loading) return <div className="cms-state-panel"><LoaderCircle className="cms-spin" size={23} />Checking your account…</div>;
   if (!user) return <div className="cms-state-panel"><LockKeyhole size={27} /><h1>Sign in to submit a report</h1><p>Your account keeps drafts and evidence private while you follow updates.</p><Button asChild className="cms-primary-button"><Link to="/cms/auth">Create an account or sign in <ArrowRight size={16} /></Link></Button></div>;
   if (draftLoading) return <div className="cms-state-panel"><LoaderCircle className="cms-spin" size={23} />Opening your draft…</div>;
-  if (draftError) return <div className="cms-state-panel"><LockKeyhole size={27} /><h1>Draft unavailable</h1><p>{draftError}</p><Button asChild variant="outline"><Link to="/cms/dashboard">Return to my reports</Link></Button></div>;
+  if (draftError) return <div className="cms-state-panel"><LockKeyhole size={27} /><h1>Draft unavailable</h1><p>{draftError}</p><Button asChild variant="outline"><Link to="/cms/dashboard" search={{ submitted: undefined }}>Return to my reports</Link></Button></div>;
 
   return (
     <div className="cms-content-page cms-report-page">
@@ -231,7 +231,7 @@ function NewReportPage() {
         {error && <p className="cms-form-message cms-form-error" role="alert">{error}</p>}
         {savedMessage && <p className="cms-form-message cms-form-success" role="status">{savedMessage}</p>}
         <div className="cms-report-actions"><Button type="button" variant="outline" disabled={busy} onClick={() => { const formElement = document.querySelector<HTMLFormElement>(".cms-report-form"); if (!formElement?.reportValidity()) return; void save(false); }} className="cms-secondary-button">{savingDraft ? <LoaderCircle className="cms-spin" /> : null}{savingDraft ? "Saving draft…" : "Save as draft"}</Button><Button type="submit" disabled={busy} className="cms-primary-button">{busy && !savingDraft ? <LoaderCircle className="cms-spin" /> : null}Submit report <ArrowRight size={16} /></Button></div>
-        <p className="cms-report-footnote"><LockKeyhole size={13} />Your name and evidence stay private to your account. <Link to="/cms/track">Already have a report code? Track it <ArrowUpRight size={13} /></Link></p>
+      <p className="cms-report-footnote"><LockKeyhole size={13} />Your name and evidence stay private to your account. <Link to="/cms/track" search={{ code: undefined }}>Already have a report code? Track it <ArrowUpRight size={13} /></Link></p>
       </form>
     </div>
   );

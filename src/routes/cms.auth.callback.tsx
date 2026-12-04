@@ -27,7 +27,7 @@ function AuthCallback() {
   useEffect(() => {
     if (loading) return;
     if (user) {
-      void navigate({ to: "/cms/dashboard", replace: true });
+      void navigate({ to: "/cms/dashboard", search: { submitted: undefined }, replace: true });
     } else {
       setFailed(true);
     }

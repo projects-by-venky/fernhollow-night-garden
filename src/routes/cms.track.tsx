@@ -11,7 +11,7 @@ import { cmsTrackingCodeSchema } from "@/lib/cms-report-validation";
 
 type TrackingRecord = Tables<"report_tracking">;
 export const Route = createFileRoute("/cms/track")({
-  validateSearch: (search: Record<string, unknown>) => ({ code: typeof search.code === "string" ? search.code : undefined }),
+  validateSearch: (search: Record<string, unknown>) => ({ code: typeof search["code"] === "string" ? search["code"] : undefined }),
   head: () => ({
     meta: [
       { title: "Track a report — CMS" },
@@ -61,9 +61,9 @@ function TrackReportPage() {
       {record && <section className="cms-track-result cms-track-result-found" aria-live="polite"><span className="cms-track-result-symbol"><CircleDot size={20} /></span><div className="cms-track-result-main"><p className="cms-eyebrow">CURRENT RECORDED STATUS</p><h2>{statusLabel(record.status ?? "submitted")}</h2><p className="cms-tracking-id">{record.report_code}</p><div className="cms-track-dates"><span><CalendarDays size={14} />Submitted {formatDate(record.created_at)}</span><span><CalendarDays size={14} />Last update {formatDate(record.updated_at)}</span></div></div></section>}
 
       <div className="cms-track-boundary"><ShieldCheck size={17} /><p><strong>Private details stay private.</strong> Status lookup does not reveal the reporter’s name, description, evidence, or precise location.</p></div>
-      <div className="cms-track-owner-link"><LockKeyhole size={15} /><span>For your full report details and private files, </span><Link to="/cms/dashboard">sign in to your dashboard <ArrowRight size={13} /></Link></div>
+      <div className="cms-track-owner-link"><LockKeyhole size={15} /><span>For your full report details and private files, </span><Link to="/cms/dashboard" search={{ submitted: undefined }}>sign in to your dashboard <ArrowRight size={13} /></Link></div>
       <div className="cms-status-guide"><h2>What statuses mean</h2><div><span>Submitted</span><p>Your report was received. Statuses reflect recorded activity, not independent verification.</p></div><div><span>Under review</span><p>A review has been recorded. No finding is implied by this status alone.</p></div><div><span>Resolved</span><p>A resolution status is recorded. This is not by itself proof of independent verification.</p></div></div>
-      <div className="cms-track-cta"><span><MapPin size={16} />Not submitted a report yet?</span><Button asChild variant="outline" size="sm"><Link to="/cms/new-report">Report an issue <ArrowRight size={14} /></Link></Button></div>
+      <div className="cms-track-cta"><span><MapPin size={16} />Not submitted a report yet?</span><Button asChild variant="outline" size="sm"><Link to="/cms/new-report" search={{ draft: undefined }}>Report an issue <ArrowRight size={14} /></Link></Button></div>
     </div>
   );
 }

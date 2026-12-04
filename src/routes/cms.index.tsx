@@ -39,8 +39,8 @@ function CmsHome() {
           <h1>Civic issues,<br /><em>tracked together.</em></h1>
           <p className="cms-intro">Make a local issue visible. Share what you’ve seen, keep your evidence private, and follow each update with your report ID.</p>
           <div className="cms-welcome-actions">
-            <Button asChild size="lg" className="cms-primary-button"><Link to="/cms/new-report">Report an issue <ArrowRight size={17} aria-hidden="true" /></Link></Button>
-            <Button asChild variant="outline" size="lg" className="cms-secondary-button"><Link to="/cms/track"><Search size={16} aria-hidden="true" /> Track a report</Link></Button>
+            <Button asChild size="lg" className="cms-primary-button"><Link to="/cms/new-report" search={{ draft: undefined }}>Report an issue <ArrowRight size={17} aria-hidden="true" /></Link></Button>
+            <Button asChild variant="outline" size="lg" className="cms-secondary-button"><Link to="/cms/track" search={{ code: undefined }}><Search size={16} aria-hidden="true" /> Track a report</Link></Button>
           </div>
           <div className="cms-privacy-note"><LockKeyhole size={15} aria-hidden="true" /><span>Your name and contact details are never shown publicly.</span></div>
         </div>
@@ -63,7 +63,7 @@ function CmsHome() {
           <ShieldCheck size={19} aria-hidden="true" />
           <div><strong>Built around accountability.</strong><span>Only confirmed report updates appear here. No invented counts, locations, or resolution claims.</span></div>
         </div>
-        <Link to="/cms/track" className="cms-text-link">Check a report <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <Link to="/cms/track" search={{ code: undefined }} className="cms-text-link">Check a report <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </section>
 
       <section className="cms-next-steps">
@@ -72,9 +72,9 @@ function CmsHome() {
           <p className="cms-section-note">Reports stay private to their owner unless they are later reviewed for public release.</p>
         </div>
         <div className="cms-step-grid">
-          <article className="cms-step-item"><span>01</span><div><FilePlus2 size={19} aria-hidden="true" /><h3>Tell us what happened</h3><p>Describe an issue, add its location, and attach supporting photos or documents.</p><Link to="/cms/new-report">Start a report <ArrowRight size={14} /></Link></div></article>
+          <article className="cms-step-item"><span>01</span><div><FilePlus2 size={19} aria-hidden="true" /><h3>Tell us what happened</h3><p>Describe an issue, add its location, and attach supporting photos or documents.</p><Link to="/cms/new-report" search={{ draft: undefined }}>Start a report <ArrowRight size={14} /></Link></div></article>
           <article className="cms-step-item"><span>02</span><div><LockKeyhole size={19} aria-hidden="true" /><h3>Keep control of your evidence</h3><p>Your uploaded files stay in private storage and are visible to you.</p><Link to="/cms/auth">Create an account <ArrowRight size={14} /></Link></div></article>
-          <article className="cms-step-item"><span>03</span><div><CheckCircle2 size={19} aria-hidden="true" /><h3>Follow every update</h3><p>Use your unique report code to check the latest recorded status.</p><Link to="/cms/track">Track a report <ArrowRight size={14} /></Link></div></article>
+          <article className="cms-step-item"><span>03</span><div><CheckCircle2 size={19} aria-hidden="true" /><h3>Follow every update</h3><p>Use your unique report code to check the latest recorded status.</p><Link to="/cms/track" search={{ code: undefined }}>Track a report <ArrowRight size={14} /></Link></div></article>
         </div>
       </section>
       <footer className="cms-footer"><span>CMS · Civic Management System</span><Link to="/">Fernhollow home <ArrowUpRight size={13} aria-hidden="true" /></Link><span>Citizen information stays private by default.</span></footer>

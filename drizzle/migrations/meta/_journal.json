@@ -22,6 +22,13 @@
       "when": 1794838060403,
       "tag": "0002_cms_public_safe_report_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796389210506,
+      "tag": "0003_cms_tracking_view_security",
+      "breakpoints": true
     }
   ]
 }

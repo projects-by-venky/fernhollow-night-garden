@@ -52,13 +52,13 @@ function CmsShell() {
         </Link>
         <nav className="cms-topnav" aria-label="Main navigation">
           <Link to="/cms">Overview</Link>
-          <Link to="/cms/track">Track a report</Link>
+          <Link to="/cms/track" search={{ code: undefined }}>Track a report</Link>
         </nav>
         <div className="cms-top-actions">
           {loading ? (
             <span className="cms-session-loading" aria-label="Checking account" />
           ) : user ? (
-            <Link to="/cms/dashboard" className="cms-account-link">
+            <Link to="/cms/dashboard" search={{ submitted: undefined }} className="cms-account-link">
               <span className="cms-account-avatar">{(displayName || "C").slice(0, 1).toUpperCase()}</span>
               <span className="cms-account-name">{displayName || "My dashboard"}</span>
             </Link>
@@ -66,7 +66,7 @@ function CmsShell() {
             <Button asChild variant="outline" size="sm"><Link to="/cms/auth">Sign in</Link></Button>
           )}
           <Button asChild size="sm" className="cms-primary-button">
-            <Link to="/cms/new-report">Report an issue <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <Link to="/cms/new-report" search={{ draft: undefined }}>Report an issue <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </Button>
         </div>
       </header>
@@ -75,9 +75,9 @@ function CmsShell() {
         <aside className="cms-sidebar" aria-label="Civic portal sections">
           <p className="cms-sidebar-label">CITIZEN PORTAL</p>
           <Link to="/cms" className="cms-side-link"><Compass size={17} aria-hidden="true" />Overview</Link>
-          <Link to="/cms/new-report" className="cms-side-link"><FilePlus2 size={17} aria-hidden="true" />Report an issue</Link>
-          <Link to="/cms/track" className="cms-side-link"><ClipboardList size={17} aria-hidden="true" />Track reports</Link>
-          <Link to="/cms/dashboard" className="cms-side-link"><Landmark size={17} aria-hidden="true" />My dashboard</Link>
+          <Link to="/cms/new-report" search={{ draft: undefined }} className="cms-side-link"><FilePlus2 size={17} aria-hidden="true" />Report an issue</Link>
+          <Link to="/cms/track" search={{ code: undefined }} className="cms-side-link"><ClipboardList size={17} aria-hidden="true" />Track reports</Link>
+          <Link to="/cms/dashboard" search={{ submitted: undefined }} className="cms-side-link"><Landmark size={17} aria-hidden="true" />My dashboard</Link>
           <div className="cms-sidebar-bottom">
             <span className="cms-status-dot" />
             <span>Public report data only<br /><small>Personal details remain private</small></span>
