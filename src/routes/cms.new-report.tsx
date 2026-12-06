@@ -61,11 +61,19 @@ function NewReportPage() {
   useEffect(() => {
     setDraftId(requestedDraftId ?? null);
     if (!user || !requestedDraftId) {
+      if (!requestedDraftId) {
+        setForm(emptyForm);
+        setFiles([]);
+        setExistingEvidence([]);
+        setDraftCode("");
+        setDraftError("");
+      }
       setDraftLoading(false);
       return;
     }
     let active = true;
     setDraftLoading(true);
+    setDraftError("");
     void Promise.all([
       supabase.from("reports").select("*").eq("id", requestedDraftId).eq("owner_id", user.id).eq("status", "draft").maybeSingle(),
       supabase.from("evidence_files").select("*").eq("report_id", requestedDraftId).eq("owner_id", user.id),
@@ -100,7 +108,7 @@ function NewReportPage() {
     setError("");
     const incoming = Array.from(event.target.files ?? []);
     const next = [...files, ...incoming];
-    if (next.length > 8) { setError("Add up to 8 files per report."); event.target.value = ""; return; }
+    if (next.length + existingEvidence.length > 8) { setError("Add up to 8 files per report."); event.target.value = ""; return; }
     const invalidFile = incoming.find((file) => !isAllowedCmsEvidence(file));
     if (invalidFile) { setError("Use JPG, PNG, WebP, MP4, MOV, or PDF files up to 50 MB each."); event.target.value = ""; return; }
     setFiles(next);
@@ -119,7 +127,7 @@ function NewReportPage() {
   };
 
   const save = async (submitReport: boolean) => {
-    if (!user) return;
+    if (!user || busy) return;
     setError("");
     setSavedMessage("");
     const parsed = cmsReportSchema.safeParse({ ...form, district: form.district, city: form.city, locality: form.locality });
@@ -133,7 +141,6 @@ function NewReportPage() {
     setBusy(true);
     setSavingDraft(!submitReport);
     const uploadedPaths: string[] = [];
-    let reportId: string | null = null;
     try {
       const reportValues = {
         owner_id: user.id,
@@ -152,7 +159,6 @@ function NewReportPage() {
         : await supabase.from("reports").insert({ ...reportValues, status: "draft" }).select("id, report_code").single();
       const { data: report, error: createError } = reportResult;
       if (createError) throw createError;
-      reportId = report.id;
       setDraftId(report.id);
       setDraftCode(report.report_code);
 

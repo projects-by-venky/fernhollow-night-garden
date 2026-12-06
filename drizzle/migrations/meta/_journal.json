@@ -29,6 +29,13 @@
       "when": 1796389210506,
       "tag": "0003_cms_tracking_view_security",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796556226234,
+      "tag": "0004_cms_guard_report_creation",
+      "breakpoints": true
     }
   ]
 }

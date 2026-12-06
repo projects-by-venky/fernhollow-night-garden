@@ -56,12 +56,12 @@ function CmsHome() {
         <div className="cms-count-block">
           <span className="cms-count-label">PUBLIC REPORTS</span>
           <strong>{publicCount === null ? "—" : publicCount.toLocaleString("en-IN")}</strong>
-          <span className="cms-count-caption">{publicCount === 0 ? "No public reports yet" : "Available for status tracking"}</span>
+          <span className="cms-count-caption">{publicCount === 0 ? "No submitted reports yet" : "Available for status tracking"}</span>
         </div>
         <div className="cms-overview-divider" />
         <div className="cms-overview-text">
           <ShieldCheck size={19} aria-hidden="true" />
-          <div><strong>Built around accountability.</strong><span>Only confirmed report updates appear here. No invented counts, locations, or resolution claims.</span></div>
+          <div><strong>Built around accountability.</strong><span>Status checks show only recorded status and dates. Names, descriptions, evidence, and exact locations remain private.</span></div>
         </div>
         <Link to="/cms/track" search={{ code: undefined }} className="cms-text-link">Check a report <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </section>
@@ -69,7 +69,7 @@ function CmsHome() {
       <section className="cms-next-steps">
         <div className="cms-section-heading">
           <div><p className="cms-eyebrow">A CLEAR WAY FORWARD</p><h2>From local concern<br />to a visible record.</h2></div>
-          <p className="cms-section-note">Reports stay private to their owner unless they are later reviewed for public release.</p>
+          <p className="cms-section-note">Report details and evidence stay private. Status checks expose only a short, unlinked summary.</p>
         </div>
         <div className="cms-step-grid">
           <article className="cms-step-item"><span>01</span><div><FilePlus2 size={19} aria-hidden="true" /><h3>Tell us what happened</h3><p>Describe an issue, add its location, and attach supporting photos or documents.</p><Link to="/cms/new-report" search={{ draft: undefined }}>Start a report <ArrowRight size={14} /></Link></div></article>

@@ -94,8 +94,8 @@ function CmsAuthPage() {
           <h2>{mode === "signup" ? "Create your account" : "Sign in"}</h2>
           <p className="cms-auth-subtitle">Use one account to manage and track your reports.</p>
           <div className="cms-auth-mode" role="tablist" aria-label="Account access">
-            <button type="button" role="tab" aria-selected={mode === "signup"} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>Create account</button>
-            <button type="button" role="tab" aria-selected={mode === "signin"} onClick={() => { setMode("signin"); setError(""); setMessage(""); }}>Sign in</button>
+            <Button type="button" variant="ghost" role="tab" aria-selected={mode === "signup"} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>Create account</Button>
+            <Button type="button" variant="ghost" role="tab" aria-selected={mode === "signin"} onClick={() => { setMode("signin"); setError(""); setMessage(""); }}>Sign in</Button>
           </div>
           <form onSubmit={submit} className="cms-form-stack">
             {mode === "signup" && <div className="cms-field"><Label htmlFor="cms-name">Display name</Label><Input id="cms-name" autoComplete="name" required minLength={2} maxLength={100} value={name} onChange={(event) => setName(event.target.value)} placeholder="How should we address you?" /></div>}
