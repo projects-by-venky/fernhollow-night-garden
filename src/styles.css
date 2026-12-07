@@ -531,7 +531,7 @@ body:has(.fern-page) {
 .cms-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 17px; color: var(--cms-green); font-size: 10px; font-weight: 700; letter-spacing: 1.35px; }
 .cms-eyebrow-rule { width: 21px; height: 1px; background: var(--cms-orange); }
 .cms-country { margin-left: 4px; padding: 3px 6px; border: 1px solid var(--cms-line); border-radius: 2px; color: var(--cms-muted); font-size: 8px; letter-spacing: 1px; }
-.cms-welcome-copy h1, .cms-auth-aside-copy h1 { margin: 0; color: var(--cms-ink); font-family: "DM Serif Display", Georgia, serif; font-size: clamp(44px, 5.2vw, 68px); font-weight: 400; line-height: 1.03; }
+.cms-welcome-copy h1, .cms-auth-aside-copy h1 { margin: 0; color: var(--cms-ink); font-family: "DM Serif Display", Georgia, serif; font-size: clamp(44px, 4vw, 54px); font-weight: 400; line-height: 1.03; }
 .cms-welcome-copy h1 em, .cms-auth-aside-copy h1 em { color: var(--cms-green); font-weight: 400; }
 .cms-intro { max-width: 425px; margin: 22px 0 0; color: var(--cms-muted); font-size: 15px; line-height: 1.75; }
 .cms-welcome-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }

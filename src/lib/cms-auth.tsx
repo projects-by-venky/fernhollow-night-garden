@@ -49,7 +49,7 @@ export function CmsAuthProvider({ children }: { children: ReactNode }) {
       .eq("id", user.id)
       .maybeSingle()
       .then(({ data }) => {
-        if (active) setDisplayName(data?.display_name?.trim() || user.email || "Citizen");
+        if (active) setDisplayName(data?.display_name?.trim() || "Citizen");
       });
 
     return () => {

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CalendarDays, CircleDot, FileSearch, LockKeyhole, MapPin, Search, ShieldCheck } from "lucide-react";
 
@@ -33,12 +33,11 @@ function TrackReportPage() {
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
 
-  const lookup = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const performLookup = useCallback(async (candidate: string) => {
     setRecord(null);
     setError("");
     setSearched(false);
-    const parsed = cmsTrackingCodeSchema.safeParse(code);
+    const parsed = cmsTrackingCodeSchema.safeParse(candidate);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Enter a valid report code."); return; }
     setBusy(true);
     const { data, error: queryError } = await supabase.from("report_tracking").select("report_code,status,created_at,updated_at").eq("report_code", parsed.data.toUpperCase()).maybeSingle();
@@ -47,6 +46,18 @@ function TrackReportPage() {
     if (queryError) { setError("We couldn’t check that report right now. Please try again."); return; }
     if (!data) { setError("We couldn’t find a submitted report with that code. Check the code and try again."); return; }
     setRecord(data);
+  }, []);
+
+  useEffect(() => {
+    if (!searchCode) return;
+    const normalizedCode = searchCode.toUpperCase();
+    setCode(normalizedCode);
+    void performLookup(normalizedCode);
+  }, [performLookup, searchCode]);
+
+  const lookup = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void performLookup(code);
   };
 
   return (
