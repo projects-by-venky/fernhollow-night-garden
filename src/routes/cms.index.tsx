@@ -54,7 +54,7 @@ function CmsHome() {
 
       <section className="cms-overview-row" aria-label="Current portal information">
         <div className="cms-count-block">
-          <span className="cms-count-label">PUBLIC REPORTS</span>
+          <span className="cms-count-label">SUBMITTED REPORTS</span>
           <strong>{publicCount === null ? "—" : publicCount.toLocaleString("en-IN")}</strong>
           <span className="cms-count-caption">{publicCount === 0 ? "No submitted reports yet" : "Available for status tracking"}</span>
         </div>

@@ -51,7 +51,7 @@ function CmsShell() {
           <span><strong>CMS</strong><small>Civic Management System</small></span>
         </Link>
         <nav className="cms-topnav" aria-label="Main navigation">
-          <Link to="/cms">Overview</Link>
+          <Link to="/cms" activeOptions={{ exact: true }}>Overview</Link>
           <Link to="/cms/track" search={{ code: undefined }}>Track a report</Link>
         </nav>
         <div className="cms-top-actions">
@@ -74,13 +74,13 @@ function CmsShell() {
       <div className="cms-shell-body">
         <aside className="cms-sidebar" aria-label="Civic portal sections">
           <p className="cms-sidebar-label">CITIZEN PORTAL</p>
-          <Link to="/cms" className="cms-side-link"><Compass size={17} aria-hidden="true" />Overview</Link>
+          <Link to="/cms" activeOptions={{ exact: true }} className="cms-side-link"><Compass size={17} aria-hidden="true" />Overview</Link>
           <Link to="/cms/new-report" search={{ draft: undefined }} className="cms-side-link"><FilePlus2 size={17} aria-hidden="true" />Report an issue</Link>
           <Link to="/cms/track" search={{ code: undefined }} className="cms-side-link"><ClipboardList size={17} aria-hidden="true" />Track reports</Link>
           <Link to="/cms/dashboard" search={{ submitted: undefined }} className="cms-side-link"><Landmark size={17} aria-hidden="true" />My dashboard</Link>
           <div className="cms-sidebar-bottom">
             <span className="cms-status-dot" />
-            <span>Public report data only<br /><small>Personal details remain private</small></span>
+            <span>Status lookup only<br /><small>Names and evidence stay private</small></span>
           </div>
         </aside>
 
