@@ -109,6 +109,22 @@ function loadOriginalEngine(): Promise<void> {
   });
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`${label} timed out`)), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 function Fernhollow() {
   const valleyRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<ValleyEngine | null>(null);
@@ -124,9 +140,18 @@ function Fernhollow() {
     const valleyElement = valleyRef.current;
     if (!valleyElement) return;
 
+    // The loader covers the page in black; if the external valley runtime hangs
+    // (blocked network, no WebGL), lift it anyway so the site stays visible.
+    const failsafe = setTimeout(() => {
+      if (!isCancelled) {
+        setIsReady(true);
+        setHasIntro(true);
+      }
+    }, 12000);
+
     const start = async () => {
       try {
-        await loadOriginalEngine();
+        await withTimeout(loadOriginalEngine(), 15000, "The valley runtime");
         if (isCancelled || !window.__GE || !window.__req) return;
 
         const Valley = window.__GE.et();
@@ -157,6 +182,7 @@ function Fernhollow() {
 
     return () => {
       isCancelled = true;
+      clearTimeout(failsafe);
       engine?.destroy();
       engineRef.current = null;
       audioStoreRef.current?.().destroy();
