@@ -2,26 +2,32 @@
 
 ## Product intent & audience
 
-- Project is a "Fernhollow" site with an integrated CMS, built with Vite + React.
-- End goal is a working preview environment where the site and CMS render correctly.
+- Project: "Fernhollow Night Garden" site with integrated CMS, imported from GitHub repo `projects-by-venky/fernhollow-night-garden`, built with Vite + React.
+- Goal is a working Bolt live preview where the site and CMS render and are interactive — success means visible working preview, not just a passing build.
+- Site appears to be a civic/community-themed experience: homepage has a 3D "valley" night-garden scene; CMS pages include civic issues (`/cms`), record tracking (`/cms/track`), and a dashboard (`/cms/dashboard`).
 
 ## Brand personality & voice
 
-- Brand name "Fernhollow" suggests a nature-oriented, possibly rustic/boutique identity (inferred, unconfirmed).
+- Tagline "Grown, not built." — nature/growth-oriented voice; hero copy and "Follow the record." tone suggest calm, organic, community-focused branding.
 
 ## Visual design & UX direction
 
-- No explicit design system observed yet; aesthetic direction not yet established in memory.
+- Homepage features a 3D valley canvas ("fern-valley-engine.js"), a loader, and animation-heavy night-garden theme.
+- 3D valley engine loads chunks from an external host (gladeye.com); a "could not connect" notice in the valley indicates blocked external fetch, not a site bug — UI still renders.
+- All existing design, animations, 3D effects, CMS features, typography, colours, and responsive layouts must be preserved — user explicitly forbids redesign, removal of features, or replacement with a demo page.
 
 ## Decisions, constraints & rationale
 
-- Runtime uses npm instead of Bun; Bun is unavailable in the environment.
-- `node_modules` was empty at first run — dependencies must be installed before preview/build.
-- An install compatibility quirk blocked the first dependency install attempt; npm install succeeded afterward.
-- Build verified to compile cleanly; preview enabled after successful build.
+- Runtime uses npm (Bun unavailable in environment); dependencies installed (~546 packages).
+- Earlier blocker was a broken/empty dependency install; fixed via npm install. No config changes were needed.
+- Dev server binds to `0.0.0.0` automatically via shared config (host/port detection for preview); serves on port 8080; no manual Vite host/port edits required.
+- Verification approach: build success alone is not acceptable; confirm via live server requests/rendered HTML, server logs, route checks, and passing test suite (7 tests).
+- Verified working: homepage (hero, header/nav, valley canvas, loader), `/cms`, `/cms/track`, `/cms/dashboard` — no 404s, no blank pages, no runtime errors in server log.
+- Caveat: verification is via server-rendered HTML and logs, not an actual browser render.
 
 ## Open questions & assumptions
 
-- Assumption: "Fernhollow" is the project/site name; exact product purpose and audience unconfirmed.
+- Exact product purpose, target audience, and full route list not yet confirmed beyond homepage and CMS routes.
 - No authoritative `.bolt/prompt` present — global user instructions not yet defined.
-- Unconfirmed whether Bun availability or the install quirk will recur in future turns; keep using npm for now.
+- Unconfirmed whether Bun availability or the install quirk will recur; keep using npm.
+- Whether the external gladeye.com asset fetch works inside Bolt's preview iframe is unconfirmed; treat valley connection notice as external-host issue if it appears.
